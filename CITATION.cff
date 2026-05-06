@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: g1-sonic-revo-teleop
+message: "If you use this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Liu
+    given-names: Bingqi
+repository-code: https://github.com/Nuncvita/g1-sonic-revo-teleop
+abstract: >
+  Unofficial wired and wireless PICO + SONIC + Revo teleoperation overlay
+  for Unitree G1, focused on deployment, compatibility, and reproducibility.
+license: Apache-2.0

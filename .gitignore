@@ -1,0 +1,13 @@
+build/
+logs/
+*.old
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+*.swo
+.DS_Store
+configs/network.env
+*.log
+core
+core.*
