@@ -9,15 +9,15 @@
 - [有线 / PC-heavy 快速开始](docs/wired_quickstart.zh-CN.md)
 - [常见故障排查](docs/troubleshooting.zh-CN.md)
 
-## 先给结论
+## 写在前面
 
-本仓库可以公开，但它不是把所有第三方源码打包进来的“大仓库”。它应该是 thin overlay：
+本仓库是 thin overlay：
 
-- 本仓库放你的桥接代码、部署脚本、配置示例、patch notes、架构说明和排障教程。
-- SONIC / GR00T、BrainCo / Unitree hand service、Unitree SDK 等上游依赖，让读者从对应 GitHub 或合法授权来源自行 clone / 获取。
-- 所有上游版本写在 [upstream/versions.md](upstream/versions.md)，这样别人能复现你验证过的组合。
+- 本仓库存放桥接代码、部署脚本、配置示例、patch notes、架构说明和排障教程。
+- SONIC / GR00T、BrainCo / Unitree hand service、Unitree SDK 等上游依赖，读者从对应 GitHub 或合法授权来源自行 clone / 获取。
+- 所有上游版本写在 [upstream/versions.md](upstream/versions.md)，别人能复现作者验证过的组合。
 
-## 新读者应该怎么走
+## 快速入门
 
 | 你现在的目标 | 下一步 |
 |---|---|
@@ -75,16 +75,15 @@ Windows 目前不作为主部署环境。可以用 Windows 看文档或编辑文
 
 ## 1.5 公开仓库和上游代码边界
 
-这个仓库可以公开，但定位要保持为 thin overlay，不要把所有第三方工程都复制进来。
 
-本仓库应该包含：
+本仓库包含：
 
 - 你自己整理的可公开桥接代码
 - 部署脚本和配置示例
 - patch 说明
 - README、教程、架构、网络、故障排查和 attribution 文档
 
-本仓库不应该直接包含：
+本仓库不直接包含：
 
 - 完整 NVIDIA SONIC / GR00T 上游工程
 - 完整 BrainCo / Unitree hand-service 上游工程
@@ -102,7 +101,7 @@ git clone https://github.com/unitreerobotics/brainco_hand_service.git brainco_ha
 git clone https://github.com/unitreerobotics/unitree_sdk2.git unitree_sdk2
 ```
 
-如果某个依赖来自厂商私有仓库、机器人系统镜像或内部授权安装，就让读者使用自己的合法来源，不要把那部分源码复制进本仓库。最终验证过的 URL、分支、tag 和 commit 写到 [upstream/versions.md](upstream/versions.md)。
+如果某个依赖来自厂商私有仓库、机器人系统镜像或内部授权安装，请读者使用自己的合法来源。最终验证过的 URL、分支、tag 和 commit 写到 [upstream/versions.md](upstream/versions.md)。
 
 ## 2. 推荐仓库布局
 
