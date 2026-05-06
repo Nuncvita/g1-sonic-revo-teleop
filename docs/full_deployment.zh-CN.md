@@ -64,6 +64,31 @@ G1 上常见结构：
 
 ## 3. Clone 本仓库和上游依赖
 
+不要把下面几个仓库理解成“clone 完就自动能跑”。它们各自都有官方安装和验证流程。推荐原则是：**先把上游官方流程跑通，再接入本仓库 overlay**。
+
+### 3.1 官方入口和应该先读什么
+
+| 组件 | 官方入口 | 先读 / 先做什么 | 你需要确认什么 |
+|---|---|---|---|
+| SONIC / GR00T whole-body control | https://github.com/NVlabs/GR00T-WholeBodyControl | 先看官方 docs 的 Installation (Deployment)、Downloading Model Checkpoints、Quick Start、VR Teleop Setup (PICO)、PICO VR Whole-body Teleop | 上游身体链路能在你的 PC / G1 环境中按官方流程启动 |
+| BrainCo Revo2 手 | https://www.brainco-hz.com/docs/revolimb-hand-dev/en/revo2/parameters.html | 先看 Revo2 硬件参数、通信接口、SDK / protocol 说明 | 手的供电、串口 / 485 / CAN FD / EtherCAT 版本和设备 ID 是清楚的 |
+| Unitree BrainCo hand service | https://github.com/unitreerobotics/brainco_hand_service | 先按 README 编译并运行 `brainco_hand_server`，再跑 `test_brainco_hand_server` | G1 onboard 能看到 Revo 手并能单独执行开合测试 |
+| Unitree SDK2 | https://github.com/unitreerobotics/unitree_sdk2 | 先按 README 安装依赖、编译、必要时 `sudo make install` | `brainco_hand_service` 编译时能找到 Unitree SDK2 头文件和库 |
+| 本仓库 overlay | https://github.com/Nuncvita/g1-sonic-revo-teleop | 等上面基础链路至少单独验证过，再运行本仓库的 `configure.sh`、`doctor.sh`、`print_*_startup.sh` | 身体链路和手部链路可以按同一套按键语义组合起来 |
+
+### 3.2 推荐先后顺序
+
+建议按这个顺序，不要跳着做：
+
+1. 按 NVIDIA 官方 GR00T / SONIC deployment 文档准备 Ubuntu、CUDA、TensorRT、Git LFS、模型 checkpoint 和 PICO teleop 环境。
+2. 在 GR00T / SONIC 上游仓库里，先按官方 Quick Start / PICO VR teleop / real robot 文档确认身体遥操链路能单独工作。
+3. 按 Unitree SDK2 README 编译并安装 SDK2。
+4. 按 `brainco_hand_service` README 在 G1 onboard 上编译 `brainco_hand_server`，并用它自己的测试程序确认 Revo 手能单独开合。
+5. 再回到本仓库，生成 `configs/network.env`，检查网络、ZMQ、DDS 和四终端启动顺序。
+6. 最后选择无线 / onboard-heavy 或有线 / PC-heavy，把身体链路和手部链路接起来。
+
+### 3.3 常见 clone 命令
+
 在 Ubuntu 大电脑上：
 
 ```bash
@@ -77,7 +102,16 @@ git clone https://github.com/unitreerobotics/unitree_sdk2.git unitree_sdk2
 
 如果 BrainCo / Unitree hand service 来自厂商私有来源，请用你自己的合法来源，不要用不明镜像，也不要把私有源码复制进这个公开仓库。
 
-上游依赖边界见 [../upstream/clone_instructions.md](../upstream/clone_instructions.md)。
+上游依赖边界和更详细的官方入口见 [../upstream/clone_instructions.md](../upstream/clone_instructions.md)。
+
+### 3.4 系统框图在哪里
+
+当前仓库有两层表示：
+
+- 可在 GitHub 直接看的文字 / Mermaid 框图：[architecture.zh-CN.md](architecture.zh-CN.md)
+- 以后用于 README 首屏展示的图片预留位置：`../media/architecture.png`
+
+目前 `../media/architecture.png` 还是待补素材。你可以先用 [architecture.zh-CN.md](architecture.zh-CN.md) 里的 Mermaid 图作为系统框图来源，后续再导出成 PNG 放到 `media/architecture.png`。
 
 ## 4. 安装基础包
 

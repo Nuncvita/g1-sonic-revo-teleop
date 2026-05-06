@@ -19,6 +19,45 @@
 | G1 控制侧 | 参与身体控制和实时 topic |
 | Revo 手 | 物理手部执行器 |
 
+## 1.5 系统框图
+
+如果你在找“系统框图”，当前有两个位置：
+
+- 本节下面的 Mermaid 图：可以直接在 GitHub Markdown 中渲染。
+- 未来正式图片位置：`../media/architecture.png`。这个 PNG 目前还是待补素材，可以从下面这张图导出。
+
+```mermaid
+flowchart LR
+  subgraph Operator["Operator side / 大电脑"]
+    PICO["PICO headset + controllers"]
+    Manager["PICO manager\nbody ZMQ 5556\nhand-button ZMQ 5560"]
+    Deploy["SONIC / GR00T deploy\npolicy / planner"]
+    PCBridge["PC hand bridge\nwired mode only"]
+  end
+
+  subgraph G1["Unitree G1"]
+    Body["G1 body control chain"]
+    Mapper["pico_revos_mapper.py\nwireless mode"]
+    Bridge["hand_bridge_stdin\nlocal hand bridge"]
+    DDS["local DDS\nrt/brainco/*/*"]
+    Service["brainco_hand_server"]
+    Hands["BrainCo Revo hands"]
+  end
+
+  PICO --> Manager
+  Manager -->|"body ZMQ 5556"| Deploy
+  Deploy --> Body
+
+  Manager -->|"wireless hand-button ZMQ 5560"| Mapper
+  Mapper --> Bridge
+  Bridge --> DDS
+  DDS --> Service
+  Service --> Hands
+
+  Manager -->|"wired / PC-heavy hand path"| PCBridge
+  PCBridge -->|"robot-facing DDS path"| Service
+```
+
 ## 2. 共享身体路径
 
 两种模式共享身体路径：

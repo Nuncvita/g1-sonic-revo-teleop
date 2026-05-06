@@ -19,6 +19,47 @@ The same hand-control semantics should work in both deployment modes:
 | G1 control side | participates in the body-control chain and robot-side realtime topics |
 | Revo hands | physical hand actuators |
 
+## 1.5 System Diagram
+
+If you are looking for the system block diagram, there are two places:
+
+- the Mermaid diagram below, which GitHub can render directly in Markdown,
+- the future image slot: `../media/architecture.png`.
+
+The PNG is still a media TODO. It can be exported from the diagram below.
+
+```mermaid
+flowchart LR
+  subgraph Operator["Operator side / PC workstation"]
+    PICO["PICO headset + controllers"]
+    Manager["PICO manager\nbody ZMQ 5556\nhand-button ZMQ 5560"]
+    Deploy["SONIC / GR00T deploy\npolicy / planner"]
+    PCBridge["PC hand bridge\nwired mode only"]
+  end
+
+  subgraph G1["Unitree G1"]
+    Body["G1 body control chain"]
+    Mapper["pico_revos_mapper.py\nwireless mode"]
+    Bridge["hand_bridge_stdin\nlocal hand bridge"]
+    DDS["local DDS\nrt/brainco/*/*"]
+    Service["brainco_hand_server"]
+    Hands["BrainCo Revo hands"]
+  end
+
+  PICO --> Manager
+  Manager -->|"body ZMQ 5556"| Deploy
+  Deploy --> Body
+
+  Manager -->|"wireless hand-button ZMQ 5560"| Mapper
+  Mapper --> Bridge
+  Bridge --> DDS
+  DDS --> Service
+  Service --> Hands
+
+  Manager -->|"wired / PC-heavy hand path"| PCBridge
+  PCBridge -->|"robot-facing DDS path"| Service
+```
+
 ## 2. Shared Body Path
 
 The body path is conceptually shared across both modes:

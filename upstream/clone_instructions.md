@@ -18,7 +18,27 @@ The exact paths can be changed in `configs/network.env`, but keeping the upstrea
 
 ## 2. Public Upstream Clone Commands
 
-Start on the Ubuntu workstation:
+Do not treat these commands as the full setup. They only download source trees. Each upstream project keeps its own installation guide, license, runtime requirements, and verification steps.
+
+Official entry points:
+
+| Component | Official source | Read / verify first |
+|---|---|---|
+| SONIC / GR00T whole-body control | https://github.com/NVlabs/GR00T-WholeBodyControl and https://nvlabs.github.io/GR00T-WholeBodyControl/ | Installation (Deployment), Downloading Model Checkpoints, Quick Start, VR Teleop Setup (PICO), PICO VR Whole-body Teleop |
+| BrainCo Revo2 hand hardware / SDK / protocol | https://www.brainco-hz.com/docs/revolimb-hand-dev/en/revo2/parameters.html | hardware version, communication interface, SDK / protocol, device IDs, power-on calibration behavior |
+| Unitree BrainCo hand service | https://github.com/unitreerobotics/brainco_hand_service | build `brainco_hand_server`, then run `test_brainco_hand_server` before using this overlay |
+| Unitree SDK2 | https://github.com/unitreerobotics/unitree_sdk2 | install dependencies, build examples, install SDK headers / libraries if required by the hand service |
+| This overlay repo | https://github.com/Nuncvita/g1-sonic-revo-teleop | run only after the upstream body path and hand service have each been validated alone |
+
+Recommended setup order:
+
+1. Follow the official SONIC / GR00T deployment docs to prepare Ubuntu, CUDA, TensorRT, Git LFS, model checkpoints, and PICO teleop dependencies.
+2. Validate the upstream SONIC body path by itself using the official quickstart / real-robot / PICO teleop documentation.
+3. Build and install Unitree SDK2 if the hand-service build needs it.
+4. Build and run `brainco_hand_service` on the G1 onboard machine, then verify the Revo hands with its own test program.
+5. Clone this overlay repo, run `scripts/configure.sh`, run `scripts/doctor.sh`, and choose wired or wireless mode.
+
+Then clone the source trees. Start on the Ubuntu workstation:
 
 ```bash
 mkdir -p ~/robotics
@@ -53,6 +73,14 @@ git clone https://github.com/unitreerobotics/brainco_hand_service.git brainco_ha
 If your robot or vendor package provides a different BrainCo / Unitree hand-service source, use the source you are authorized to use and record it in [versions.md](versions.md).
 
 Do not copy a private vendor tree, robot image directory, or local lab checkout into this repository unless its license and redistribution terms are clear.
+
+Before connecting this overlay, first verify the hand service by following its own README:
+
+1. install its dependencies,
+2. build it on the G1 onboard machine or the documented target machine,
+3. start `brainco_hand_server`,
+4. run `test_brainco_hand_server`,
+5. confirm the Revo hands can move without the SONIC body path involved.
 
 ## 4. Unitree SDK Boundary
 
